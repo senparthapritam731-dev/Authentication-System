@@ -1,16 +1,32 @@
-# React + Vite
+# Authentication System (AuthGuard)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React web application built with **Vite** and **React Router** featuring user sign-in, account registration, form validation, protected routes, and session persistence via `localStorage`.
 
-Currently, two official plugins are available:
+## Live Demo & Repository
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Live Deployment:** [https://authentication-system-five-gamma.vercel.app/](https://authentication-system-five-gamma.vercel.app/)
+- **GitHub Repository:** [https://github.com/senparthapritam731-dev/Authentication-System](https://github.com/senparthapritam731-dev/Authentication-System)
 
-## React Compiler
+## Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Dashboard (`/`)**: Displays active session status, registered account count, protected-route status, and quick links to sign in, register, or view the profile.
+- **Login (`/login`)**: Authenticates users by matching email and password against registered accounts (including a pre-seeded demo account) and redirects back to the intended protected route when available.
+- **Register (`/register`)**: Validates password length (minimum 6 characters), password confirmation matching, and duplicate email checks before creating a new user and starting a session.
+- **Protected Profile (`/profile`)**: Guarded by `ProtectedRoute` so unauthenticated visitors are redirected to `/login`; authenticated users can view account details, update their display name or role, and sign out.
+- **Session & User Persistence**: Persists registered users (`authguard_users`) and active session state (`authguard_session`) in browser `localStorage`.
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+src/
+├── components/
+│   ├── Navbar.jsx
+│   └── ProtectedRoute.jsx
+├── pages/
+│   ├── Dashboard.jsx
+│   ├── Login.jsx
+│   ├── Register.jsx
+│   └── Profile.jsx
+├── App.jsx
+├── index.css
+└── main.jsx
